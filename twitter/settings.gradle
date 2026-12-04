@@ -1,0 +1,14 @@
+// ================================================================
+// twitter/settings.gradle
+// Gradle 9 compatible
+// ================================================================
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url 'https://repo.spring.io/milestone' }
+        maven { url 'https://repo.spring.io/snapshot' }
+    }
+}
+
+rootProject.name = 'twitter'
