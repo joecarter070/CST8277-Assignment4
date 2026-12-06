@@ -6,6 +6,21 @@ server:
 spring:
   datasource:
     driverClassName: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://0.0.0.0:3306/ums?serverTimezone=UTC&useLegacyDatetimeCode=false
+    url: jdbc:mysql://127.0.0.1:3307/ums?serverTimezone=UTC&useLegacyDatetimeCode=false
     username: root
     password: passw
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope:
+              - read:user
+              - user:email
+
+jwt:
+  secret: ${JWT_SECRET}
+  issuer: http://localhost:9000
+  expiration-ms: 1800000 
